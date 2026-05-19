@@ -1,0 +1,133 @@
+import Image from "next/image";
+import type { Metadata } from "next";
+
+import { LeaderCard } from "@/components/about/leader-card";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { Reveal } from "@/components/motion/reveal";
+import { Container } from "@/components/shared/container";
+import { SectionHeader } from "@/components/shared/section-header";
+import { COMPANY, LEADERSHIP_GROUPS } from "@/lib/content";
+import { IMAGES, SECTORS, SITE } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: SITE.description,
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <Header />
+      <main className="pt-[80px]">
+        <section className="relative flex min-h-[50vh] items-center overflow-hidden bg-brand py-24">
+          <div className="absolute inset-0 opacity-20">
+            <Image src={IMAGES.aboutHero} alt="" fill className="object-cover" priority />
+          </div>
+          <Container className="relative z-10">
+            <Reveal>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-secondary">
+                About {SITE.legalName}
+              </p>
+              <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-on-primary md:text-5xl md:leading-[1.1]">
+                {SITE.tagline}
+              </h1>
+            </Reveal>
+          </Container>
+        </section>
+
+        <section className="section-padding">
+          <Container>
+            <Reveal>
+              <div className="mx-auto max-w-3xl space-y-6 text-base leading-relaxed text-on-surface-variant md:text-lg">
+                <p>{COMPANY.intro}</p>
+                <p>{COMPANY.mission}</p>
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+
+        <section className="section-padding bg-surface-container-low/60">
+          <Container>
+            <Reveal className="mb-12">
+              <SectionHeader
+                eyebrow="What We Do"
+                title="Four core sectors"
+                description={COMPANY.whatWeDo}
+              />
+            </Reveal>
+            <div className="grid gap-6 md:grid-cols-2">
+              {SECTORS.map((sector) => (
+                <Reveal key={sector.id}>
+                  <div className="rounded-2xl border border-border/60 bg-card p-8">
+                    <h3 className="text-lg font-semibold text-foreground">{sector.name}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">
+                      {sector.description}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        <section className="section-padding">
+          <Container>
+            <Reveal>
+              <SectionHeader
+                eyebrow="Global Reach"
+                title="Our global approach"
+                description={COMPANY.globalApproach}
+              />
+            </Reveal>
+          </Container>
+        </section>
+
+        <section className="section-padding bg-brand text-on-primary">
+          <Container>
+            <Reveal>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-secondary">
+                Our Commitment
+              </p>
+              <p className="max-w-3xl text-xl font-medium leading-relaxed text-on-primary/90 md:text-2xl">
+                {COMPANY.commitment}
+              </p>
+            </Reveal>
+          </Container>
+        </section>
+
+        <section className="section-padding" id="leadership">
+          <Container>
+            <Reveal className="mb-16 max-w-3xl">
+              <SectionHeader
+                eyebrow="Leadership"
+                title="Global Leadership & Advisory Team"
+                description={`${COMPANY.leadershipIntro} ${COMPANY.leadershipCollective}`}
+              />
+            </Reveal>
+
+            <div className="space-y-20">
+              {LEADERSHIP_GROUPS.map((group) => (
+                <div key={group.id}>
+                  <Reveal>
+                    <h3 className="mb-8 border-b border-outline-variant/60 pb-4 text-xl font-semibold tracking-tight text-on-primary">
+                      {group.title}
+                    </h3>
+                  </Reveal>
+                  <div className="grid gap-8 md:grid-cols-2">
+                    {group.leaders.map((leader) => (
+                      <Reveal key={leader.id}>
+                        <LeaderCard leader={leader} />
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

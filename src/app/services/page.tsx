@@ -1,0 +1,120 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { Reveal } from "@/components/motion/reveal";
+import { MaterialIcon } from "@/components/shared/material-icon";
+import { Container } from "@/components/shared/container";
+import { SectionHeader } from "@/components/shared/section-header";
+import { COMPANY } from "@/lib/content";
+import { IMAGES, SECTORS, SITE } from "@/lib/constants";
+
+const SECTOR_IMAGES: Record<string, string> = {
+  technology: IMAGES.technology,
+  education: IMAGES.education,
+  healthcare: IMAGES.healthcare,
+  agriculture: IMAGES.agriculture,
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <Header />
+      <main className="pt-[80px]">
+        <section className="services-hero-gradient relative overflow-hidden py-24 md:py-28">
+          <Container className="relative z-10">
+            <Reveal>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-secondary">
+                What We Do
+              </p>
+              <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-on-primary md:text-5xl">
+                Transformational projects for stronger communities
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-on-primary/75">
+                {COMPANY.whatWeDo}
+              </p>
+            </Reveal>
+          </Container>
+        </section>
+
+        <section className="section-padding">
+          <Container className="space-y-16">
+            {SECTORS.map((sector, index) => (
+              <motion.article
+                key={sector.id}
+                id={sector.id}
+                className="bento-card scroll-mt-28 overflow-hidden"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: index * 0.05 }}
+              >
+                <div
+                  className={`grid gap-0 ${index % 2 === 1 ? "lg:grid-cols-2" : "lg:grid-cols-2"}`}
+                >
+                  <div
+                    className={`relative min-h-[280px] lg:min-h-[360px] ${index % 2 === 1 ? "lg:order-2" : ""}`}
+                  >
+                    <Image
+                      src={SECTOR_IMAGES[sector.id]}
+                      alt={sector.name}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand/40 to-transparent lg:bg-gradient-to-r" />
+                  </div>
+                  <div
+                    className={`flex flex-col justify-center p-8 md:p-12 lg:p-14 ${index % 2 === 1 ? "lg:order-1" : ""}`}
+                  >
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-foreground">
+                      <MaterialIcon name={sector.icon} />
+                    </div>
+                    <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+                      {sector.name}
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-on-surface-variant">
+                      {sector.description}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </Container>
+        </section>
+
+        <section className="section-padding bg-surface-container-low/60">
+          <Container>
+            <Reveal>
+              <SectionHeader
+                eyebrow="Partnership"
+                title="Turn ideas into action"
+                description={COMPANY.commitment}
+                className="mx-auto max-w-3xl text-center"
+              />
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Link
+                  href="/contact"
+                  className="inline-flex h-12 items-center justify-center rounded-full bg-brand px-8 text-sm font-semibold text-on-primary hover:brightness-110"
+                >
+                  Partner With Us
+                </Link>
+                <Link
+                  href="/about#leadership"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-border px-8 text-sm font-semibold text-foreground hover:bg-muted"
+                >
+                  Meet Our Advisors
+                </Link>
+              </div>
+            </Reveal>
+          </Container>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

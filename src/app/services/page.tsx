@@ -10,8 +10,10 @@ import { Reveal } from "@/components/motion/reveal";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { Container } from "@/components/shared/container";
 import { SectionHeader } from "@/components/shared/section-header";
+import { PageSeo } from "@/components/seo/page-seo";
 import { COMPANY } from "@/lib/content";
-import { IMAGES, SECTORS, SITE } from "@/lib/constants";
+import { IMAGES, SECTORS } from "@/lib/constants";
+import { buildServicesItemListSchema } from "@/lib/seo";
 
 const SECTOR_IMAGES: Record<string, string> = {
   technology: IMAGES.technology,
@@ -23,6 +25,16 @@ const SECTOR_IMAGES: Record<string, string> = {
 export default function ServicesPage() {
   return (
     <>
+      <PageSeo
+        path="/services"
+        title="What We Do"
+        description={COMPANY.whatWeDo}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "What We Do", path: "/services" },
+        ]}
+        extraSchema={[buildServicesItemListSchema()]}
+      />
       <Header />
       <main className="pt-[80px]">
         <section className="services-hero-gradient relative overflow-hidden py-24 md:py-28">

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,8 +10,22 @@ import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/shared/container";
 import { SectionHeader } from "@/components/shared/section-header";
 import { SectorCard } from "@/components/shared/sector-card";
+import { PageSeo } from "@/components/seo/page-seo";
 import { COMPANY } from "@/lib/content";
 import { IMAGES, SECTORS } from "@/lib/constants";
+import { buildServicesItemListSchema, createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Community Development & Infrastructure Acceleration",
+  description:
+    "Noventis Holdings accelerates infrastructure and empowers communities across the USA and Africa through technology, education, healthcare, and agriculture.",
+  path: "/",
+  keywords: [
+    "infrastructure acceleration",
+    "community empowerment",
+    "USA Africa partnerships",
+  ],
+});
 
 const SECTOR_IMAGES = [
   IMAGES.technology,
@@ -22,6 +37,12 @@ const SECTOR_IMAGES = [
 export default function HomePage() {
   return (
     <>
+      <PageSeo
+        path="/"
+        title="Community Development & Infrastructure Acceleration"
+        description={COMPANY.intro}
+        extraSchema={[buildServicesItemListSchema()]}
+      />
       <Header variant="home" />
       <main className="pt-[80px]">
         <HeroSection />

@@ -7,15 +7,35 @@ import { Header } from "@/components/layout/header";
 import { Float, Reveal } from "@/components/motion/reveal";
 import { MaterialIcon } from "@/components/shared/material-icon";
 import { Container } from "@/components/shared/container";
+import { PageSeo } from "@/components/seo/page-seo";
 import { CONTACT_EMAIL, OFFICES } from "@/lib/constants";
+import { buildLocalBusinessSchemas, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us",
-};
+  description: `Contact Noventis Holdings for partnerships and inquiries. Offices in Dover, Delaware and Abuja, Nigeria. Email ${CONTACT_EMAIL}.`,
+  path: "/contact",
+  keywords: [
+    "contact Noventis Holdings",
+    "partnership inquiry",
+    "Dover Delaware office",
+    "Abuja Nigeria office",
+  ],
+});
 
 export default function ContactPage() {
   return (
     <>
+      <PageSeo
+        path="/contact"
+        title="Contact Us"
+        description={`Partner with Noventis Holdings. United States and Nigeria offices.`}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+        extraSchema={buildLocalBusinessSchemas()}
+      />
       <Header variant="contact" />
       <main className="min-h-screen pt-[80px]">
         <section className="header-gradient py-20 md:py-28">

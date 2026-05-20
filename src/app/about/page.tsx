@@ -7,17 +7,48 @@ import { Header } from "@/components/layout/header";
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/shared/container";
 import { SectionHeader } from "@/components/shared/section-header";
+import { PageSeo } from "@/components/seo/page-seo";
 import { COMPANY, LEADERSHIP_GROUPS } from "@/lib/content";
 import { IMAGES, SECTORS, SITE } from "@/lib/constants";
+import { createPageMetadata, getOrganizationId } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Us",
-  description: SITE.description,
-};
+  description: `${COMPANY.intro} Meet our global leadership and advisory team.`,
+  path: "/about",
+  keywords: [
+    "about Noventis Holdings",
+    "leadership team",
+    "global advisors",
+    "community development leadership",
+  ],
+});
+
+function buildLeadershipPersonSchemas() {
+  return LEADERSHIP_GROUPS.flatMap((group) =>
+    group.leaders.map((leader) => ({
+      "@type": "Person" as const,
+      name: leader.name,
+      jobTitle: leader.role,
+      description: leader.bio.slice(0, 280),
+      worksFor: { "@id": getOrganizationId() },
+    })),
+  );
+}
 
 export default function AboutPage() {
   return (
     <>
+      <PageSeo
+        path="/about"
+        title="About Us"
+        description={`${COMPANY.intro} Meet our global leadership and advisory team.`}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+        extraSchema={buildLeadershipPersonSchemas()}
+      />
       <Header />
       <main className="pt-[80px]">
         <section className="relative flex min-h-[50vh] items-center overflow-hidden bg-brand py-24">

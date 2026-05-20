@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 
 import { Providers } from "@/components/providers";
-import { SITE } from "@/lib/constants";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  buildJsonLdGraph,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  rootMetadata,
+} from "@/lib/seo";
 
 import "./globals.css";
 
@@ -13,13 +19,7 @@ const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${SITE.name} | ${SITE.tagline}`,
-    template: `%s | ${SITE.name}`,
-  },
-  description: SITE.description,
-};
+export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({
   children,
@@ -42,6 +42,7 @@ export default function RootLayout({
       <body
         className={`${manrope.className} min-h-screen overflow-x-hidden bg-background text-foreground antialiased selection:bg-secondary-container/40 selection:text-foreground`}
       >
+        <JsonLd data={buildJsonLdGraph(buildOrganizationSchema(), buildWebSiteSchema())} />
         <Providers>{children}</Providers>
       </body>
     </html>

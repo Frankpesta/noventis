@@ -90,7 +90,7 @@ export default function AboutPage() {
             <div className="grid gap-6 md:grid-cols-2">
               {SECTORS.map((sector) => (
                 <Reveal key={sector.id}>
-                  <div className="rounded-2xl border border-border/60 bg-card p-8">
+                  <div className="rounded-lg border border-border/60 bg-card p-8 shadow-[0_14px_44px_rgba(0,32,70,0.06)]">
                     <h3 className="text-lg font-semibold text-foreground">{sector.name}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">
                       {sector.description}
@@ -141,7 +141,7 @@ export default function AboutPage() {
               {LEADERSHIP_GROUPS.map((group) => (
                 <div key={group.id}>
                   <Reveal>
-                    <h3 className="mb-8 border-b border-outline-variant/60 pb-4 text-xl font-semibold tracking-tight text-on-primary">
+                    <h3 className="mb-8 border-b border-outline-variant/60 pb-4 text-xl font-semibold tracking-tight text-foreground">
                       {group.title}
                     </h3>
                   </Reveal>

@@ -4,8 +4,6 @@ import { motion, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { useInView } from "framer-motion";
 
-import { cn } from "@/lib/utils";
-
 const ease = [0.21, 0.45, 0.15, 1] as const;
 
 type RevealProps = {

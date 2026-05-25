@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Noventis Holdings",
-  legalName: "Noventis Holdings, LLC",
+  legalName: "Noventis Holdings, Ltd",
   tagline: "Accelerating Infrastructure. Empowering Communities. Building the Future.",
   description:
     "Noventis Holdings is a global community development and infrastructure acceleration company headquartered in the United States and Africa.",
@@ -45,7 +45,7 @@ export function getOfficeDirectionsUrl(officeId: OfficeId) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapsQuery)}`;
 }
 
-export const CONTACT_EMAIL = "hq@noventis-holdings.com";
+export const CONTACT_EMAIL = "info@noventisholdingsltd.com";
 
 /** Update href values when official profiles are live */
 export const SOCIAL_LINKS = [

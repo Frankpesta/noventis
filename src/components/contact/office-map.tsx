@@ -31,11 +31,6 @@ export function OfficeMap() {
   const [geoHint, setGeoHint] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
   const [geoLoaded, setGeoLoaded] = useState(false);
-  const [mapMounted, setMapMounted] = useState(false);
-
-  useEffect(() => {
-    setMapMounted(true);
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -91,7 +86,7 @@ export function OfficeMap() {
   const activeOffice = OFFICES.find((o) => o.id === activeOfficeId)!;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface shadow-sm">
+    <div className="overflow-hidden rounded-lg border border-outline-variant/50 bg-surface shadow-sm">
       <div className="flex flex-col gap-4 border-b border-outline-variant/50 bg-surface-container-lowest px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary">
@@ -140,13 +135,7 @@ export function OfficeMap() {
       </div>
 
       <div className="relative h-[380px] md:h-[420px]">
-        {mapMounted ? (
-          <OfficeMapCanvas activeOfficeId={activeOfficeId} userLocation={userLocation} />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-surface-container-low">
-            <p className="text-sm text-on-surface-variant">Loading map…</p>
-          </div>
-        )}
+        <OfficeMapCanvas activeOfficeId={activeOfficeId} userLocation={userLocation} />
       </div>
 
       <div className="flex flex-col gap-3 border-t border-outline-variant/50 bg-surface-container-lowest px-5 py-4 sm:flex-row sm:items-center sm:justify-between">

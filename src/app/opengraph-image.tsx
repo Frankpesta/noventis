@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
             Community development & infrastructure acceleration across the USA & Africa.
           </p>
         </div>
-        <p style={{ fontSize: 20, color: "rgba(255,255,255,0.55)", margin: 0 }}>noventis-holdings.com</p>
+        <p style={{ fontSize: 20, color: "rgba(255,255,255,0.55)", margin: 0 }}>noventisholdingsltd.com</p>
       </div>
     ),
     { ...size },

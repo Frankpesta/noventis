@@ -121,7 +121,9 @@ export function OfficeMapCanvas({ activeOfficeId, userLocation, className }: Off
   const mapReadyRef = useRef(false);
   const viewRef = useRef({ activeOfficeId, userLocation });
 
-  viewRef.current = { activeOfficeId, userLocation };
+  useEffect(() => {
+    viewRef.current = { activeOfficeId, userLocation };
+  }, [activeOfficeId, userLocation]);
 
   useEffect(() => {
     const container = containerRef.current;

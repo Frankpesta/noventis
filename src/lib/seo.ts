@@ -16,7 +16,7 @@ export function getSiteUrl() {
   const vercel = process.env.VERCEL_URL?.trim();
   if (vercel) return `https://${vercel.replace(/\/$/, "")}`;
 
-  return "https://noventis-holdings.com";
+  return "https://noventisholdingsltd.com";
 }
 
 export const SITE_URL = getSiteUrl();

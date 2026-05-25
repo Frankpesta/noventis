@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     }
 
     const from = process.env.RESEND_FROM_EMAIL ?? `${SITE.name} <onboarding@resend.dev>`;
-    const to = process.env.CONTACT_TO_EMAIL ?? "hq@noventis-holdings.com";
+    const to = process.env.CONTACT_TO_EMAIL ?? "info@noventisholdingsltd.com";
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     const { error } = await resend.emails.send({

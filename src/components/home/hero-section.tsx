@@ -6,6 +6,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/shared/container";
 import { IMAGES, SITE } from "@/lib/constants";
 
+const HERO_MARKERS = ["Infrastructure", "Investment", "Community impact"];
+
 export function HeroSection() {
   const { scrollY } = useScroll();
   const backgroundY = useTransform(scrollY, [0, 600], ["0%", "25%"]);
@@ -14,15 +16,18 @@ export function HeroSection() {
   return (
     <section className="relative flex min-h-[88vh] items-center justify-center overflow-hidden bg-brand">
       <motion.div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 scale-105 bg-cover bg-center"
         style={{
           y: backgroundY,
           opacity,
-          backgroundImage: `linear-gradient(180deg, rgba(0,20,40,0.75) 0%, rgba(0,32,70,0.55) 50%, rgba(0,32,70,0.88) 100%), url('${IMAGES.heroHome}')`,
+          backgroundImage: `linear-gradient(180deg, rgba(0,18,34,0.7) 0%, rgba(0,32,70,0.52) 42%, rgba(0,19,36,0.92) 100%), linear-gradient(90deg, rgba(0,32,70,0.78) 0%, transparent 45%, rgba(0,0,0,0.2) 100%), url('${IMAGES.heroHome}')`,
         }}
       />
-      <Container className="relative z-10 py-28 text-center md:py-36">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:80px_80px]" />
+      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-brand to-transparent" />
+      <Container className="relative z-10 py-24 md:py-32">
         <motion.div
+          className="mx-auto max-w-5xl text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -30,7 +35,7 @@ export function HeroSection() {
           <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-secondary">
             {SITE.legalName}
           </p>
-          <h1 className="mx-auto max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-on-primary md:text-5xl lg:text-6xl">
+          <h1 className="mx-auto max-w-5xl text-4xl font-semibold leading-[1.05] tracking-tight text-on-primary md:text-6xl lg:text-7xl">
             Accelerating Infrastructure.
             <br />
             <span className="text-on-primary/85">Empowering Communities.</span>
@@ -54,6 +59,16 @@ export function HeroSection() {
             >
               Our Leadership
             </Link>
+          </div>
+          <div className="mx-auto mt-14 grid max-w-3xl gap-px overflow-hidden rounded-lg border border-white/15 bg-white/10 text-left backdrop-blur-md sm:grid-cols-3">
+            {HERO_MARKERS.map((marker) => (
+              <div key={marker} className="bg-brand/35 px-5 py-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-secondary/90">
+                  Focus
+                </p>
+                <p className="mt-1 text-sm font-semibold text-on-primary">{marker}</p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </Container>

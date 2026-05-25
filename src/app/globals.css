@@ -8,8 +8,8 @@
 :root {
   color-scheme: light;
 
-  --surface: #fafbfc;
-  --surface-bright: #fafbfc;
+  --surface: #f7f9fb;
+  --surface-bright: #ffffff;
   --surface-dim: #e4e6ea;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f4f5f7;
@@ -299,6 +299,11 @@
     font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0)),
+      linear-gradient(90deg, color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px);
+    background-size: auto, 96px 96px, 96px 96px;
   }
 
   h1,
@@ -324,8 +329,8 @@
 .subtle-mesh {
   background-color: var(--surface);
   background-image:
-    radial-gradient(at 20% 10%, rgba(174, 199, 247, 0.1) 0px, transparent 45%),
-    radial-gradient(at 85% 90%, rgba(255, 222, 165, 0.08) 0px, transparent 45%);
+    linear-gradient(135deg, rgba(174, 199, 247, 0.12), transparent 38%),
+    linear-gradient(315deg, rgba(255, 222, 165, 0.12), transparent 42%);
 }
 
 .dark .subtle-mesh {
@@ -335,10 +340,10 @@
 }
 
 .premium-card {
-  @apply overflow-hidden rounded-2xl border border-border/70 bg-card text-card-foreground;
+  @apply overflow-hidden rounded-lg border border-border/70 bg-card text-card-foreground;
   box-shadow:
     0 1px 2px rgba(0, 32, 70, 0.04),
-    0 8px 32px rgba(0, 32, 70, 0.06);
+    0 18px 56px rgba(0, 32, 70, 0.08);
   transition:
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
@@ -352,10 +357,10 @@
 }
 
 .premium-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   box-shadow:
     0 2px 4px rgba(0, 32, 70, 0.05),
-    0 20px 48px rgba(0, 32, 70, 0.1);
+    0 28px 64px rgba(0, 32, 70, 0.13);
 }
 
 .dark .premium-card:hover {
@@ -365,7 +370,7 @@
 }
 
 .glass-panel {
-  @apply rounded-2xl border border-border/50 bg-card/80 backdrop-blur-xl;
+  @apply rounded-lg border border-border/50 bg-card/80 backdrop-blur-xl;
   box-shadow: 0 4px 24px rgba(0, 32, 70, 0.06);
 }
 
@@ -382,8 +387,8 @@
 }
 
 .bento-card {
-  @apply overflow-hidden rounded-2xl border border-border/70 bg-card;
-  box-shadow: 0 4px 24px rgba(0, 32, 70, 0.05);
+  @apply overflow-hidden rounded-lg border border-border/70 bg-card;
+  box-shadow: 0 14px 44px rgba(0, 32, 70, 0.08);
   transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

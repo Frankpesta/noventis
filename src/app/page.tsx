@@ -34,6 +34,12 @@ const SECTOR_IMAGES = [
   IMAGES.agriculture,
 ] as const;
 
+const IMPACT_MARKERS = [
+  { value: "4", label: "Core sectors" },
+  { value: "2", label: "Continents connected" },
+  { value: "1", label: "Integrated mission" },
+] as const;
+
 export default function HomePage() {
   return (
     <>
@@ -65,7 +71,9 @@ export default function HomePage() {
                 </Link>
               </Reveal>
               <Reveal delay={0.15} className="relative">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+                <div className="absolute -left-8 top-10 hidden h-40 w-32 border border-secondary/40 lg:block" />
+                <div className="absolute -bottom-8 -right-8 hidden h-48 w-40 bg-brand lg:block" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-[0_32px_80px_rgba(0,32,70,0.18)]">
                   <Image
                     src={IMAGES.aboutCorporate}
                     alt="Community and infrastructure development"
@@ -73,8 +81,36 @@ export default function HomePage() {
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand/35 via-transparent to-transparent" />
+                  <div className="absolute bottom-6 left-6 right-6 rounded-lg border border-white/20 bg-white/12 p-5 text-on-primary backdrop-blur-md">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-secondary">
+                      Global execution
+                    </p>
+                    <p className="mt-2 text-sm font-medium leading-relaxed">
+                      Connecting public, private, and community stakeholders into practical development programs.
+                    </p>
+                  </div>
                 </div>
               </Reveal>
+            </div>
+          </Container>
+        </section>
+
+        <section className="border-y border-border/70 bg-card">
+          <Container>
+            <div className="grid gap-px bg-border/70 md:grid-cols-3">
+              {IMPACT_MARKERS.map((marker) => (
+                <Reveal key={marker.label}>
+                  <div className="bg-card px-6 py-8 text-center md:py-10">
+                    <p className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+                      {marker.value}
+                    </p>
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-on-surface-variant">
+                      {marker.label}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </Container>
         </section>
@@ -107,14 +143,14 @@ export default function HomePage() {
           </Container>
         </section>
 
-        <section className="section-padding">
+        <section className="section-padding bg-[linear-gradient(180deg,var(--surface),var(--surface-container-low))]">
           <Container>
-            <Reveal>
+            <Reveal className="mx-auto max-w-4xl rounded-lg border border-border/70 bg-card px-8 py-12 text-center shadow-[0_18px_56px_rgba(0,32,70,0.08)] md:px-12">
               <SectionHeader
                 eyebrow="Global Reach"
                 title="USA & Africa, one mission"
                 description={COMPANY.globalApproach}
-                className="mx-auto max-w-3xl text-center"
+                className="mx-auto max-w-3xl"
               />
             </Reveal>
           </Container>
@@ -124,7 +160,7 @@ export default function HomePage() {
 
         <section className="section-padding bg-card">
           <Container className="text-center">
-            <Reveal>
+            <Reveal className="mx-auto max-w-4xl">
               <SectionHeader
                 align="center"
                 eyebrow="Leadership"

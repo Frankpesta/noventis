@@ -127,6 +127,34 @@ export default function AboutPage() {
           </Container>
         </section>
 
+        <section className="section-padding">
+          <Container>
+            <Reveal className="mb-12">
+              <SectionHeader
+                eyebrow="Holdings Portfolio"
+                title="Our interests at a glance"
+                description="Noventis Holdings maintains a diversified portfolio of investment interests spanning energy, critical minerals, responsible mining, agro-processing, industrial value chains, and cross-sector development initiatives."
+              />
+            </Reveal>
+            <Reveal>
+              <div className="relative overflow-hidden rounded-xl border border-border/60 shadow-[0_24px_64px_rgba(0,32,70,0.12)]">
+                <div className="relative aspect-[16/9] w-full">
+                  <Image
+                    src={IMAGES.noventisInterests}
+                    alt="Noventis Holdings LLC investment interests overview"
+                    fill
+                    className="object-contain object-center"
+                    sizes="(max-width: 768px) 100vw, 90vw"
+                  />
+                </div>
+              </div>
+              <p className="mt-5 text-center text-sm text-on-surface-variant">
+                Noventis Holdings LLC — Areas of investment interest and strategic focus
+              </p>
+            </Reveal>
+          </Container>
+        </section>
+
         <section className="section-padding" id="leadership">
           <Container>
             <Reveal className="mb-16 max-w-3xl">

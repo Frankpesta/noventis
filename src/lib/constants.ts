@@ -127,7 +127,71 @@ export const IMAGES = {
     "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=2000&auto=format&fit=crop",
   contactMap:
     "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop",
+  noventisInterests: "/noventis-interests.png",
+  energy: "/energy.png",
+  criticalMinerals: "/critical-minerals.png",
+  responsibleMining: "/responsible-mining.png",
+  agroProcessing: "/agro-processing.png",
+  industrialByproducts: "/industrial-byproducts.png",
+  crossSectorCooperation: "/cross-sector-cooperation.png",
 } as const;
+
+export const INVESTMENT_AREAS = [
+  {
+    id: "energy",
+    name: "Energy",
+    subtitle: "Renewable & Non-Renewable",
+    icon: "bolt",
+    image: "/energy.png",
+    description:
+      "We support energy infrastructure development across renewable and conventional sectors, enabling communities and industries to access reliable, sustainable power solutions that drive long-term economic growth.",
+  },
+  {
+    id: "critical-minerals",
+    name: "Critical Minerals",
+    subtitle: "Exploration & Development",
+    icon: "diamond",
+    image: "/critical-minerals.png",
+    description:
+      "We facilitate the exploration, development, and responsible extraction of critical minerals essential to clean technology manufacturing, advanced electronics, and global supply chain resilience.",
+  },
+  {
+    id: "responsible-mining",
+    name: "Responsible Mining",
+    subtitle: "& Processing",
+    icon: "factory",
+    image: "/responsible-mining.png",
+    description:
+      "We promote environmentally responsible mining practices and processing technologies that minimize ecological impact while maximizing economic value and delivering lasting benefit to host communities.",
+  },
+  {
+    id: "agro-processing",
+    name: "Agricultural Value-Chain",
+    subtitle: "Agro Processing",
+    icon: "agriculture",
+    image: "/agro-processing.png",
+    description:
+      "We invest in agro-processing infrastructure and value-chain development, transforming raw agricultural outputs into finished products that strengthen food security and create sustainable economic opportunity.",
+  },
+  {
+    id: "industrial-byproducts",
+    name: "Industrial By-Products",
+    subtitle: "Value-Chain Expansion",
+    icon: "recycling",
+    image: "/industrial-byproducts.png",
+    description:
+      "We identify and develop opportunities to convert industrial by-products into value-added resources, extending supply chains and reducing waste while creating new revenue streams and industrial efficiencies.",
+  },
+  {
+    id: "cross-sector",
+    name: "Cross-Sector Cooperation",
+    subtitle: "Integrated Partnerships",
+    icon: "hub",
+    image: "/cross-sector-cooperation.png",
+    description:
+      "We facilitate strategic collaboration between public institutions, private enterprises, and community organizations to design integrated development initiatives that deliver measurable, lasting impact at scale.",
+  },
+] as const;
 
 export const CONTACT_SUBJECTS = [
   "General Inquiry",

@@ -11,15 +11,16 @@ import { MaterialIcon } from "@/components/shared/material-icon";
 import { Container } from "@/components/shared/container";
 import { SectionHeader } from "@/components/shared/section-header";
 import { PageSeo } from "@/components/seo/page-seo";
+import { InvestmentAreasSection } from "@/components/services/investment-areas-section";
 import { COMPANY } from "@/lib/content";
 import { IMAGES, SECTORS } from "@/lib/constants";
 import { buildServicesItemListSchema } from "@/lib/seo";
 
 const SECTOR_IMAGES: Record<string, string> = {
-  technology: IMAGES.technology,
-  education: IMAGES.education,
+  technology: IMAGES.energy,
+  education: IMAGES.crossSectorCooperation,
   healthcare: IMAGES.healthcare,
-  agriculture: IMAGES.agriculture,
+  agriculture: IMAGES.agroProcessing,
 };
 
 export default function ServicesPage() {
@@ -99,6 +100,8 @@ export default function ServicesPage() {
             ))}
           </Container>
         </section>
+
+        <InvestmentAreasSection />
 
         <section className="section-padding bg-surface-container-low/60">
           <Container>

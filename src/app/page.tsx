@@ -28,10 +28,10 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const SECTOR_IMAGES = [
-  IMAGES.technology,
-  IMAGES.education,
+  IMAGES.energy,
+  IMAGES.crossSectorCooperation,
   IMAGES.healthcare,
-  IMAGES.agriculture,
+  IMAGES.agroProcessing,
 ] as const;
 
 const IMPACT_MARKERS = [
@@ -75,7 +75,7 @@ export default function HomePage() {
                 <div className="absolute -bottom-8 -right-8 hidden h-48 w-40 bg-brand lg:block" />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-[0_32px_80px_rgba(0,32,70,0.18)]">
                   <Image
-                    src={IMAGES.aboutCorporate}
+                    src={IMAGES.crossSectorCooperation}
                     alt="Community and infrastructure development"
                     fill
                     className="object-cover"
@@ -153,6 +153,39 @@ export default function HomePage() {
                 className="mx-auto max-w-3xl"
               />
             </Reveal>
+          </Container>
+        </section>
+
+        <section className="section-padding">
+          <Container>
+            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+              <Reveal>
+                <SectionHeader
+                  eyebrow="Holdings Portfolio"
+                  title="Strategic investment interests"
+                  description="Beyond community development, Noventis Holdings maintains a diversified portfolio of investment interests — spanning energy infrastructure, critical minerals, responsible mining, agro-processing, industrial value chains, and cross-sector partnerships."
+                />
+                <Link
+                  href="/services#investment-interests"
+                  className="mt-8 inline-flex items-center text-sm font-semibold text-foreground hover:text-secondary"
+                >
+                  Explore our portfolio →
+                </Link>
+              </Reveal>
+              <Reveal delay={0.15}>
+                <div className="overflow-hidden rounded-xl border border-border/60 shadow-[0_18px_56px_rgba(0,32,70,0.10)]">
+                  <div className="relative aspect-[4/3] w-full">
+                    <Image
+                      src={IMAGES.noventisInterests}
+                      alt="Noventis Holdings investment interests"
+                      fill
+                      className="object-contain object-center"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                  </div>
+                </div>
+              </Reveal>
+            </div>
           </Container>
         </section>
 
